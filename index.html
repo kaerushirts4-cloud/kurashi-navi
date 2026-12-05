@@ -6,168 +6,496 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="毎日の料理や暮らしをサポートする、くらしナビ">
+  <meta name="description" content="料理を探して、作って、楽しむ。くらしナビ">
 
-  <title>くらしナビ | KURASHI NAVI</title>
+  <title>くらしナビ｜毎日の料理をもっと楽しく</title>
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- ヘッダー -->
+  <!-- =========================
+       ヘッダー
+  ========================== -->
   <header class="site-header">
+
     <a href="#" class="logo" data-page-link="home"
        aria-label="くらしナビ ホーム">
-      <span class="logo-mark" aria-hidden="true">K</span>
+
+      <span class="logo-icon" aria-hidden="true">🍳</span>
+
       <span class="logo-text">
-        <strong>KURASHI NAVI</strong>
-        <small>くらしナビ</small>
+        <strong>くらしナビ</strong>
+        <small>KURASHI NAVI</small>
       </span>
+
     </a>
+
+    <div class="header-message">
+      今日のごはん、何にする？
+    </div>
+
   </header>
 
 
-  <!-- メインコンテンツ -->
   <main id="main-content">
+
 
     <!-- =========================
          ホーム
     ========================== -->
     <section id="page-home" class="page active">
 
-      <div class="welcome-section">
-        <p class="eyebrow">YOUR DAILY LIFE PARTNER</p>
+      <!-- メインビジュアル -->
+      <div class="main-visual">
 
-        <h1>
-          今日も、<br>
-          心地よく。
-        </h1>
+        <img
+          src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1400&auto=format&fit=crop&q=85"
+          alt="彩り豊かな野菜と料理が並ぶ食卓"
+          class="main-visual-image"
+        >
 
-        <p class="welcome-description">
-          料理も、買い物も、毎日の暮らしも。<br>
-          あなたのペースで、ひとつずつ。
-        </p>
+        <div class="main-visual-overlay">
+
+          <p class="main-visual-label">KURASHI NAVI</p>
+
+          <h1>
+            今日の料理を、<br>
+            もっと楽しく。
+          </h1>
+
+          <p>
+            食べたい料理がきっと見つかる。<br>
+            毎日のごはんを一緒に楽しみましょう。
+          </p>
+
+          <button
+            type="button"
+            class="button button-white"
+            data-page-link="recipes">
+            レシピを探す
+            <span aria-hidden="true">→</span>
+          </button>
+
+        </div>
+
       </div>
 
 
-      <!-- メインおすすめ -->
-      <section class="hero-card">
+      <!-- レシピ検索 -->
+      <section class="search-section">
 
-        <div class="hero-content">
-          <span class="section-tag">COOKING GUIDE</span>
+        <div class="search-heading">
+          <h2>何を作りますか？</h2>
+          <p>料理名や食材からレシピを探せます。</p>
+        </div>
 
-          <h2>今日の料理を<br>もっと楽しく。</h2>
+        <div class="search-box">
+
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="recipe-search"
+            placeholder="例：鶏肉、カレー、簡単な料理"
+            aria-label="料理名や食材でレシピを検索"
+          >
+
+          <button type="button"
+                  class="search-button"
+                  data-page-link="recipes">
+            検索
+          </button>
+
+        </div>
+
+        <div class="search-keywords">
+          <span>人気：</span>
+          <button type="button" data-page-link="recipes">鶏肉</button>
+          <button type="button" data-page-link="recipes">簡単</button>
+          <button type="button" data-page-link="recipes">節約</button>
+          <button type="button" data-page-link="recipes">お弁当</button>
+        </div>
+
+      </section>
+
+
+      <!-- カテゴリー -->
+      <section class="content-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CATEGORY</p>
+            <h2>料理カテゴリー</h2>
+          </div>
+
+          <button type="button"
+                  class="text-link"
+                  data-page-link="recipes">
+            すべて見る →
+          </button>
+        </div>
+
+
+        <div class="category-grid">
+
+          <button type="button"
+                  class="category-card"
+                  data-page-link="recipes">
+
+            <img
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&auto=format&fit=crop&q=80"
+              alt="野菜や肉を使った主菜料理"
+            >
+
+            <span>主菜</span>
+          </button>
+
+
+          <button type="button"
+                  class="category-card"
+                  data-page-link="recipes">
+
+            <img
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&auto=format&fit=crop&q=80"
+              alt="彩り豊かな野菜サラダ"
+            >
+
+            <span>副菜</span>
+          </button>
+
+
+          <button type="button"
+                  class="category-card"
+                  data-page-link="recipes">
+
+            <img
+              src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500&auto=format&fit=crop&q=80"
+              alt="温かいスープ料理"
+            >
+
+            <span>汁物</span>
+          </button>
+
+
+          <button type="button"
+                  class="category-card"
+                  data-page-link="recipes">
+
+            <img
+              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&auto=format&fit=crop&q=80"
+              alt="チョコレートケーキ"
+            >
+
+            <span>お菓子</span>
+          </button>
+
+
+          <button type="button"
+                  class="category-card"
+                  data-page-link="recipes">
+
+            <img
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&auto=format&fit=crop&q=80"
+              alt="野菜を使った料理"
+            >
+
+            <span>野菜料理</span>
+          </button>
+
+
+          <button type="button"
+                  class="category-card"
+                  data-page-link="recipes">
+
+            <img
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format&fit=crop&q=80"
+              alt="肉を使ったグリル料理"
+            >
+
+            <span>肉料理</span>
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- 今日のおすすめ -->
+      <section class="content-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TODAY'S PICK</p>
+            <h2>今日のおすすめ</h2>
+            <p>今日の食卓におすすめの料理です。</p>
+          </div>
+        </div>
+
+
+        <button type="button"
+                class="recommend-card"
+                data-page-link="recipes">
+
+          <div class="recommend-image">
+
+            <img
+              src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=1100&auto=format&fit=crop&q=85"
+              alt="揚げたての鶏のから揚げ"
+            >
+
+            <span class="recommend-badge">おすすめ</span>
+
+          </div>
+
+          <div class="recommend-info">
+
+            <div class="recipe-meta">
+              <span>主菜</span>
+              <span>約30分</span>
+              <span>初心者向け</span>
+            </div>
+
+            <h3>ジューシー鶏のから揚げ</h3>
+
+            <p>
+              外はカリッと、中はジューシー。
+              家庭料理の定番をおいしく作りましょう。
+            </p>
+
+            <span class="card-more">レシピを見る →</span>
+
+          </div>
+
+        </button>
+
+      </section>
+
+
+      <!-- 人気レシピ -->
+      <section class="content-section">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">POPULAR RECIPES</p>
+            <h2>人気のレシピ</h2>
+            <p>毎日の食卓におすすめの料理。</p>
+          </div>
+
+          <button type="button"
+                  class="text-link"
+                  data-page-link="recipes">
+            もっと見る →
+          </button>
+
+        </div>
+
+
+        <div class="recipe-grid">
+
+          <button type="button"
+                  class="recipe-card"
+                  data-page-link="recipes">
+
+            <div class="recipe-image">
+              <img
+                src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=700&auto=format&fit=crop&q=85"
+                alt="肉じゃがのような煮込み料理"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="recipe-card-info">
+              <span class="recipe-category">家庭料理</span>
+              <h3>ほっこり煮込み料理</h3>
+              <p>約35分・初心者向け</p>
+            </div>
+
+          </button>
+
+
+          <button type="button"
+                  class="recipe-card"
+                  data-page-link="recipes">
+
+            <div class="recipe-image">
+              <img
+                src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=700&auto=format&fit=crop&q=85"
+                alt="ふんわりした卵料理"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="recipe-card-info">
+              <span class="recipe-category">卵料理</span>
+              <h3>ふんわり卵料理</h3>
+              <p>約15分・簡単</p>
+            </div>
+
+          </button>
+
+
+          <button type="button"
+                  class="recipe-card"
+                  data-page-link="recipes">
+
+            <div class="recipe-image">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&auto=format&fit=crop&q=85"
+                alt="新鮮な野菜を使ったサラダ"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="recipe-card-info">
+              <span class="recipe-category">副菜</span>
+              <h3>彩り野菜のサラダ</h3>
+              <p>約10分・簡単</p>
+            </div>
+
+          </button>
+
+
+          <button type="button"
+                  class="recipe-card"
+                  data-page-link="recipes">
+
+            <div class="recipe-image">
+              <img
+                src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=700&auto=format&fit=crop&q=85"
+                alt="温かい野菜スープ"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="recipe-card-info">
+              <span class="recipe-category">汁物</span>
+              <h3>野菜たっぷりスープ</h3>
+              <p>約20分・初心者向け</p>
+            </div>
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- くらしナビ独自機能 -->
+      <section class="sensory-section">
+
+        <div class="sensory-image">
+
+          <img
+            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1000&auto=format&fit=crop&q=85"
+            alt="キッチンで料理をしている様子"
+            loading="lazy"
+          >
+
+        </div>
+
+        <div class="sensory-content">
+
+          <p class="eyebrow">SPECIAL COOKING GUIDE</p>
+
+          <h2>
+            五感でわかる<br>
+            料理ガイド
+          </h2>
 
           <p>
-            音・匂い・時間・食材の状態を確認しながら、
-            初めてでも安心して料理を進められます。
+            音・匂い・時間・色・食材の状態を手がかりに、
+            料理の進み具合を確認できます。
           </p>
+
+          <ul>
+            <li>調理中の音を聞いて確認</li>
+            <li>匂いや見た目の変化を解説</li>
+            <li>初心者にもわかる詳しい手順</li>
+            <li>安全に調理するための確認</li>
+          </ul>
 
           <button type="button"
                   class="button button-primary"
                   data-page-link="cooking">
-            料理ガイドをはじめる
-            <span aria-hidden="true">→</span>
+            料理ガイドを見る →
           </button>
-        </div>
 
-        <div class="hero-decoration" aria-hidden="true">
-          <span>🥕</span>
-          <span>🥬</span>
-          <span>🍳</span>
         </div>
 
       </section>
 
 
-      <!-- メニュー -->
+      <!-- 学習メニュー -->
       <section class="content-section">
 
         <div class="section-heading">
-          <p class="eyebrow">EXPLORE</p>
-          <h2>できること</h2>
-          <p>毎日の暮らしに役立つ機能を集めました。</p>
+          <div>
+            <p class="eyebrow">LEARN COOKING</p>
+            <h2>料理をもっと知ろう</h2>
+            <p>料理の基本を楽しく学べます。</p>
+          </div>
         </div>
 
 
-        <div class="feature-grid">
+        <div class="learning-grid">
 
           <button type="button"
-                  class="feature-card"
-                  data-page-link="cooking">
-            <span class="feature-icon icon-green"
-                  aria-hidden="true">🍳</span>
-            <span class="feature-title">料理ガイド</span>
-            <span class="feature-description">
-              手順や火加減を確認しながら料理
-            </span>
-            <span class="feature-arrow" aria-hidden="true">→</span>
-          </button>
-
-
-          <button type="button"
-                  class="feature-card"
-                  data-page-link="shopping">
-            <span class="feature-icon icon-orange"
-                  aria-hidden="true">🛒</span>
-            <span class="feature-title">買い物リスト</span>
-            <span class="feature-description">
-              必要な食材や日用品を管理
-            </span>
-            <span class="feature-arrow" aria-hidden="true">→</span>
-          </button>
-
-
-          <button type="button"
-                  class="feature-card"
+                  class="learning-card"
                   data-page-link="cutting">
-            <span class="feature-icon icon-yellow"
-                  aria-hidden="true">🥕</span>
-            <span class="feature-title">食材の切り方</span>
-            <span class="feature-description">
-              基本の切り方をわかりやすく解説
+
+            <img
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop&q=80"
+              alt="料理に使う野菜"
+              loading="lazy"
+            >
+
+            <span class="learning-card-content">
+              <strong>食材の切り方</strong>
+              <small>輪切り・千切り・みじん切りなど</small>
+              <span>詳しく見る →</span>
             </span>
-            <span class="feature-arrow" aria-hidden="true">→</span>
+
           </button>
 
 
           <button type="button"
-                  class="feature-card"
+                  class="learning-card"
                   data-page-link="terms">
-            <span class="feature-icon icon-blue"
-                  aria-hidden="true">📖</span>
-            <span class="feature-title">料理用語辞典</span>
-            <span class="feature-description">
-              料理で使う言葉や意味を確認
+
+            <img
+              src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=700&auto=format&fit=crop&q=80"
+              alt="調理器具が並ぶキッチン"
+              loading="lazy"
+            >
+
+            <span class="learning-card-content">
+              <strong>料理用語辞典</strong>
+              <small>強火・中火・ひと煮立ちなど</small>
+              <span>詳しく見る →</span>
             </span>
-            <span class="feature-arrow" aria-hidden="true">→</span>
+
           </button>
 
 
           <button type="button"
-                  class="feature-card"
-                  data-page-link="recipes">
-            <span class="feature-icon icon-pink"
-                  aria-hidden="true">🍽️</span>
-            <span class="feature-title">レシピ</span>
-            <span class="feature-description">
-              作りたい料理を探す
-            </span>
-            <span class="feature-arrow" aria-hidden="true">→</span>
-          </button>
-
-
-          <button type="button"
-                  class="feature-card"
+                  class="learning-card"
                   data-page-link="basics">
-            <span class="feature-icon icon-purple"
-                  aria-hidden="true">✨</span>
-            <span class="feature-title">料理の基本</span>
-            <span class="feature-description">
-              初心者向けの基礎知識を学ぶ
+
+            <img
+              src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=700&auto=format&fit=crop&q=80"
+              alt="調理をするためのキッチン"
+              loading="lazy"
+            >
+
+            <span class="learning-card-content">
+              <strong>料理の基本</strong>
+              <small>計量や火加減、下ごしらえ</small>
+              <span>詳しく見る →</span>
             </span>
-            <span class="feature-arrow" aria-hidden="true">→</span>
+
           </button>
 
         </div>
@@ -175,47 +503,79 @@
       </section>
 
 
-      <!-- 暮らしの機能 -->
+      <!-- 暮らしの便利機能 -->
       <section class="content-section">
 
         <div class="section-heading">
-          <p class="eyebrow">DAILY LIFE</p>
-          <h2>暮らしを整える</h2>
+          <div>
+            <p class="eyebrow">DAILY LIFE</p>
+            <h2>暮らしの便利機能</h2>
+          </div>
         </div>
 
         <div class="simple-menu-list">
 
           <button type="button"
                   class="simple-menu-item"
+                  data-page-link="shopping">
+
+            <span class="simple-menu-icon">🛒</span>
+
+            <span class="simple-menu-text">
+              <strong>買い物リスト</strong>
+              <small>必要な食材や日用品を管理</small>
+            </span>
+
+            <span class="simple-menu-arrow">→</span>
+
+          </button>
+
+
+          <button type="button"
+                  class="simple-menu-item"
                   data-page-link="inventory">
+
             <span class="simple-menu-icon">📦</span>
+
             <span class="simple-menu-text">
               <strong>食材・日用品の管理</strong>
-              <small>家にあるものを記録する</small>
+              <small>家にあるものを記録</small>
             </span>
+
             <span class="simple-menu-arrow">→</span>
+
           </button>
+
 
           <button type="button"
                   class="simple-menu-item"
                   data-page-link="chores">
+
             <span class="simple-menu-icon">🏠</span>
+
             <span class="simple-menu-text">
               <strong>家事リスト</strong>
-              <small>毎日の家事を管理する</small>
+              <small>毎日の家事を管理</small>
             </span>
+
             <span class="simple-menu-arrow">→</span>
+
           </button>
+
 
           <button type="button"
                   class="simple-menu-item"
                   data-page-link="notes">
+
             <span class="simple-menu-icon">📝</span>
+
             <span class="simple-menu-text">
               <strong>暮らしのメモ</strong>
-              <small>忘れたくないことを記録する</small>
+              <small>忘れたくないことを記録</small>
             </span>
+
             <span class="simple-menu-arrow">→</span>
+
           </button>
 
         </div>
@@ -238,7 +598,14 @@
       </div>
 
       <div class="guide-intro">
-        <span class="guide-intro-icon" aria-hidden="true">🍳</span>
+
+        <div class="guide-intro-image">
+          <img
+            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=700&auto=format&fit=crop&q=80"
+            alt="キッチンでの調理風景"
+          >
+        </div>
+
         <div>
           <strong>五感でわかる料理ガイド</strong>
           <p>
@@ -246,53 +613,42 @@
             料理の進み具合を確認できます。
           </p>
         </div>
+
       </div>
 
 
-      <div class="feature-grid cooking-grid">
+      <div class="feature-grid">
 
         <button type="button"
                 class="feature-card"
                 data-page-link="recipes">
-          <span class="feature-icon icon-green">🍽️</span>
+          <span class="feature-icon">🍽️</span>
           <span class="feature-title">レシピから作る</span>
-          <span class="feature-description">
-            手順をひとつずつ確認する
-          </span>
-          <span class="feature-arrow">→</span>
+          <span class="feature-description">手順をひとつずつ確認</span>
         </button>
 
         <button type="button"
                 class="feature-card"
                 data-page-link="cutting">
-          <span class="feature-icon icon-orange">🔪</span>
+          <span class="feature-icon">🥕</span>
           <span class="feature-title">食材の切り方</span>
-          <span class="feature-description">
-            切り方と下ごしらえを学ぶ
-          </span>
-          <span class="feature-arrow">→</span>
+          <span class="feature-description">切り方と下ごしらえ</span>
         </button>
 
         <button type="button"
                 class="feature-card"
                 data-page-link="terms">
-          <span class="feature-icon icon-blue">📚</span>
+          <span class="feature-icon">📖</span>
           <span class="feature-title">料理用語辞典</span>
-          <span class="feature-description">
-            火加減や調理方法を知る
-          </span>
-          <span class="feature-arrow">→</span>
+          <span class="feature-description">火加減や調理方法</span>
         </button>
 
         <button type="button"
                 class="feature-card"
                 data-page-link="basics">
-          <span class="feature-icon icon-purple">🌱</span>
+          <span class="feature-icon">✨</span>
           <span class="feature-title">料理の基本</span>
-          <span class="feature-description">
-            初心者向けの基礎を学ぶ
-          </span>
-          <span class="feature-arrow">→</span>
+          <span class="feature-description">初心者向けの基礎知識</span>
         </button>
 
       </div>
@@ -317,6 +673,7 @@
         <label for="shopping-input">買うものを入力</label>
 
         <div class="input-row">
+
           <input
             type="text"
             id="shopping-input"
@@ -329,6 +686,7 @@
                   class="button button-primary">
             追加
           </button>
+
         </div>
 
       </div>
@@ -340,7 +698,8 @@
           <span id="shopping-count" class="count-label">0件</span>
         </div>
 
-        <ul id="shopping-list" class="shopping-list"
+        <ul id="shopping-list"
+            class="shopping-list"
             aria-label="買い物リスト">
         </ul>
 
@@ -361,17 +720,39 @@
 
       <div class="page-heading">
         <p class="eyebrow">RECIPES</p>
-        <h1>レシピ</h1>
-        <p>作りたい料理を選んで、調理を始めましょう。</p>
+        <h1>レシピを探す</h1>
+        <p>食べたい料理を見つけましょう。</p>
+      </div>
+
+      <div class="search-box recipe-page-search">
+
+        <span class="search-icon" aria-hidden="true">⌕</span>
+
+        <input
+          type="search"
+          id="recipe-page-search"
+          placeholder="料理名・食材で検索"
+          aria-label="レシピを検索"
+        >
+
+        <button type="button"
+                class="search-button">
+          検索
+        </button>
+
       </div>
 
       <div class="coming-soon-card">
-        <span aria-hidden="true">🍲</span>
+
+        <span aria-hidden="true">🍽️</span>
+
         <h2>レシピを準備しています</h2>
+
         <p>
-          初心者にもわかりやすい手順と、
-          音・匂い・時間などの調理の目安を掲載していきます。
+          写真から料理を選び、材料・作り方・調理の音や匂いまで
+          確認できるレシピ機能を追加していきます。
         </p>
+
       </div>
 
     </section>
@@ -386,7 +767,7 @@
       <div class="page-heading">
         <p class="eyebrow">CUTTING GUIDE</p>
         <h1>食材の切り方</h1>
-        <p>基本の切り方を、ひとつずつ覚えましょう。</p>
+        <p>基本の切り方をひとつずつ覚えましょう。</p>
       </div>
 
       <div class="coming-soon-card">
@@ -394,7 +775,7 @@
         <h2>切り方ガイドを準備しています</h2>
         <p>
           輪切り、半月切り、千切り、みじん切りなど、
-          初心者にもわかるように解説します。
+          初心者にもわかりやすく解説します。
         </p>
       </div>
 
@@ -589,7 +970,7 @@
 
 
   <!-- =========================
-       下部ナビゲーション
+       下部メニュー
   ========================== -->
   <nav class="bottom-nav" aria-label="メインメニュー">
 
@@ -627,7 +1008,7 @@
 
 
 
-  <!-- 右下固定の設定ボタン -->
+  <!-- 右下の設定ボタン -->
   <button class="floating-settings"
           type="button"
           data-page-link="settings"
