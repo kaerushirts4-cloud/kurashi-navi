@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#244c3b">
+  <meta name="description" content="毎日の料理と暮らしを、もっとわかりやすく。くらしナビ">
+  <title>くらしナビ | KURASHI NAVI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへ移動</a>
+
+  <header class="site-header">
+    <a href="#" class="brand" data-page-link="home" aria-label="くらしナビ ホーム">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span>
+        <span class="brand-name">KURASHI NAVI</span>
+        <span class="brand-sub">くらしナビ</span>
+      </span>
+    </a>
+
+    <button class="header-settings" type="button" data-page-link="settings">
+      <span aria-hidden="true">⚙</span>
+      <span>設定</span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ホーム -->
+    <section class="page active" id="page-home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">YOUR DAILY LIFE, MADE EASIER</p>
+          <h1 id="home-title">今日も、<br>心地よく。</h1>
+          <p class="hero-description">
+            毎日の料理と暮らしを、<br>
+            もっとわかりやすく、もっと楽しく。
+          </p>
+          <button class="primary-button" type="button" data-page-link="cooking">
+            料理ガイドを始める
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="hero-decoration" aria-hidden="true">
+          <div class="hero-circle circle-one"></div>
+          <div class="hero-circle circle-two"></div>
+          <span class="hero-leaf">✳</span>
+        </div>
+      </div>
+
+      <section class="home-section" aria-labelledby="recommend-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TODAY'S GUIDE</p>
+            <h2 id="recommend-title">今日のおすすめ</h2>
+          </div>
+        </div>
+
+        <button class="recommend-card" type="button" data-page-link="cooking">
+          <div class="recommend-image" aria-hidden="true">
+            <span>COOKING</span>
+          </div>
+          <div class="recommend-content">
+            <span class="tag">初心者向け</span>
+            <h3>五感でわかる料理ガイド</h3>
+            <p>音や匂い、時間の変化を知りながら、料理を楽しみましょう。</p>
+            <span class="text-link">料理ガイドを見る <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
+      </section>
+
+      <section class="home-section" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR TOOLS</p>
+            <h2 id="menu-title">暮らしのメニュー</h2>
+            <p class="section-description">使いたい機能を選んでください。</p>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <button class="menu-card" type="button" data-page-link="shopping">
+            <span class="menu-icon icon-shopping" aria-hidden="true">🛒</span>
+            <span class="menu-title">買い物リスト</span>
+            <span class="menu-description">買うものを整理する</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="menu-card" type="button" data-page-link="cooking">
+            <span class="menu-icon icon-cooking" aria-hidden="true">♨</span>
+            <span class="menu-title">料理ガイド</span>
+            <span class="menu-description">レシピを見ながら調理</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="menu-card" type="button" data-page-link="cutting">
+            <span class="menu-icon icon-cutting" aria-hidden="true">✂</span>
+            <span class="menu-title">食材の切り方</span>
+            <span class="menu-description">基本の切り方を学ぶ</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="menu-card" type="button" data-page-link="terms">
+            <span class="menu-icon icon-terms" aria-hidden="true">📖</span>
+            <span class="menu-title">料理用語辞典</span>
+            <span class="menu-description">料理の言葉を調べる</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="learning-banner">
+        <div class="learning-icon" aria-hidden="true">✦</div>
+        <div>
+          <p class="eyebrow">LEARN AT YOUR PACE</p>
+          <h2>少しずつ、できることを増やそう。</h2>
+          <p>料理の基本や暮らしの知識も、わかりやすく学べます。</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- 料理ガイド -->
+    <section class="page" id="page-cooking" aria-labelledby="cooking-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">COOKING GUIDE</p>
+        <h1 id="cooking-title">料理ガイド</h1>
+        <p>自分のペースで、ひとつずつ料理を進めましょう。</p>
+      </div>
+
+      <div class="feature-panel">
+        <span class="feature-symbol" aria-hidden="true">♫</span>
+        <p class="eyebrow">SENSORY COOKING</p>
+        <h2>五感でわかる料理ガイド</h2>
+        <p>音・匂い・時間・色・食材の状態・安全確認。料理中の変化を丁寧に説明します。</p>
+        <button class="primary-button" type="button" id="learning-button">
+          料理の変化を学ぶ <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="content-card">
+        <h2>レシピを探す</h2>
+        <p>料理名や食材からレシピを探せるようにします。</p>
+        <label for="recipe-search">料理名・食材</label>
+        <input id="recipe-search" type="search" placeholder="例：から揚げ、鶏肉">
+        <p class="muted-text">レシピ検索機能は次の開発段階で追加します。</p>
+      </div>
+    </section>
+
+    <!-- 買い物リスト -->
+    <section class="page" id="page-shopping" aria-labelledby="shopping-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">SHOPPING LIST</p>
+        <h1 id="shopping-title">買い物リスト</h1>
+        <p>買いたいものを整理しましょう。</p>
+      </div>
+
+      <div class="content-card">
+        <form id="shopping-form">
+          <label for="shopping-input">買うもの</label>
+          <div class="input-row">
+            <input id="shopping-input" type="text" placeholder="例：牛乳、卵" required>
+            <button class="primary-button add-button" type="submit">追加</button>
+          </div>
+        </form>
+        <p id="shopping-count" class="muted-text">買い物リストは空です。</p>
+        <ul id="shopping-list" class="shopping-list" aria-label="買い物リスト"></ul>
+        <button id="clear-shopping" class="text-button" type="button">購入済みを削除</button>
+      </div>
+    </section>
+
+    <!-- 切り方ガイド -->
+    <section class="page" id="page-cutting" aria-labelledby="cutting-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">CUTTING GUIDE</p>
+        <h1 id="cutting-title">食材の切り方</h1>
+        <p>食材の切り方を、基本から丁寧に学びます。</p>
+      </div>
+
+      <div class="content-card">
+        <h2>切り方の基本</h2>
+        <p>輪切り・半月切り・千切り・みじん切りなどを、手順と説明で学べるようにします。</p>
+        <div class="coming-soon">切り方ガイドは順次追加します。</div>
+      </div>
+    </section>
+
+    <!-- 料理用語 -->
+    <section class="page" id="page-terms" aria-labelledby="terms-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">COOKING DICTIONARY</p>
+        <h1 id="terms-title">料理用語辞典</h1>
+        <p>料理で使われる言葉を、わかりやすく説明します。</p>
+      </div>
+
+      <div class="content-card">
+        <label for="term-search">調べたい言葉</label>
+        <input id="term-search" type="search" placeholder="例：ひと煮立ち、弱火">
+        <div class="coming-soon">料理用語辞典は順次追加します。</div>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <section class="page" id="page-settings" aria-labelledby="settings-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">SETTINGS</p>
+        <h1 id="settings-title">表示・操作の設定</h1>
+        <p>使いやすい表示に調整できます。</p>
+      </div>
+
+      <div class="content-card settings-card">
+        <h2>文字の大きさ</h2>
+        <p class="muted-text">画面の文字サイズを変更できます。</p>
+        <div class="setting-buttons" role="group" aria-label="文字サイズ">
+          <button type="button" data-font="normal">標準</button>
+          <button type="button" data-font="large">大きく</button>
+          <button type="button" data-font="larger">最大</button>
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <div>
+            <h2>高コントラスト</h2>
+            <p class="muted-text">文字と背景の差を大きくします。</p>
+          </div>
+          <input type="checkbox" id="contrast-toggle">
+        </div>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row">
+          <div>
+            <h2>ダークモード</h2>
+            <p class="muted-text">暗い背景の表示に切り替えます。</p>
+          </div>
+          <input type="checkbox" id="dark-toggle">
+        </div>
+
+        <p class="settings-note">
+          設定はこの端末のブラウザに保存されます。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 下部ナビゲーション -->
+  <nav class="bottom-nav" aria-label="メインメニュー">
+    <button type="button" class="nav-item active" data-page-link="home" aria-current="page">
+      <span aria-hidden="true">⌂</span>
+      <span>ホーム</span>
+    </button>
+    <button type="button" class="nav-item" data-page-link="cooking">
+      <span aria-hidden="true">♨</span>
+      <span>料理</span>
+    </button>
+    <button type="button" class="nav-item" data-page-link="shopping">
+      <span aria-hidden="true">🛒</span>
+      <span>買い物</span>
+    </button>
+    <button type="button" class="nav-item" data-page-link="settings">
+      <span aria-hidden="true">⚙</span>
+      <span>設定</span>
+    </button>
+  </nav>
+
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
