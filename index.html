@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="スマートフォンで使える楽器用クロマチックチューナー">
+  <title>Music Tuner | Precision Tuning</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PRECISION TUNING</p>
+        <h1>Music <span>Tuner</span></h1>
+      </div>
+      <button id="themeButton" class="icon-button" type="button" aria-label="テーマ切替">☼</button>
+    </header>
+
+    <section class="panel controls-panel">
+      <div class="field">
+        <label for="instrument">楽器</label>
+        <select id="instrument">
+          <option value="guitar">ギター</option>
+          <option value="bass">ベース</option>
+          <option value="ukulele">ウクレレ</option>
+          <option value="violin">バイオリン</option>
+          <option value="chromatic">管楽器・その他（クロマチック）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stringSelect">弦・音</label>
+        <select id="stringSelect"></select>
+      </div>
+      <div class="field">
+        <label for="transpose">移調表示</label>
+        <select id="transpose">
+          <option value="0">C（実音）</option>
+          <option value="-2">B♭管</option>
+          <option value="-9">E♭管</option>
+          <option value="-7">F管</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel reference-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">REFERENCE PITCH</p>
+          <h2>基準音 A4</h2>
+        </div>
+        <span class="reference-value" id="referenceValue">440.0 <small>Hz</small></span>
+      </div>
+      <div class="reference-row">
+        <button id="referenceDown" class="round-button" type="button" aria-label="基準音を下げる">−</button>
+        <input id="referenceRange" type="range" min="430" max="450" step="0.1" value="440">
+        <button id="referenceUp" class="round-button" type="button" aria-label="基準音を上げる">＋</button>
+      </div>
+      <div class="preset-row">
+        <span>プリセット</span>
+        <button class="preset" data-hz="440" type="button">440</button>
+        <button class="preset" data-hz="441" type="button">441</button>
+        <button class="preset" data-hz="442" type="button">442</button>
+        <button class="preset" data-hz="443" type="button">443</button>
+      </div>
+    </section>
+
+    <section class="panel tuner-panel">
+      <div class="tuner-topline">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="micState">マイク未接続</span>
+        <span class="target-label">目標 <strong id="targetNote">E2</strong></span>
+      </div>
+
+      <div class="pitch-readout">
+        <div class="note-name" id="noteName">--</div>
+        <div class="frequency" id="frequency">---</div>
+        <div class="unit">Hz</div>
+      </div>
+
+      <div class="meter-wrap">
+        <div class="meter-scale">
+          <span>♭</span><span>−25</span><span>−10</span><span>0</span><span>＋10</span><span>＋25</span><span>♯</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-center-line"></div>
+          <div class="needle" id="needle"></div>
+          <div class="needle-cap"></div>
+        </div>
+        <div class="meter-labels">
+          <span>低い / FLAT</span>
+          <span>高い / SHARP</span>
+        </div>
+      </div>
+
+      <div class="tuning-status" id="tuningStatus">マイクを接続してください</div>
+      <div class="cents" id="cents">0.0 <span>cent</span></div>
+
+      <div class="action-row">
+        <button id="micButton" class="primary-button" type="button">🎙 マイクを接続</button>
+        <button id="toneButton" class="secondary-button" type="button">▶ 基準音を鳴らす</button>
+      </div>
+      <p class="hint" id="hint">静かな場所で、楽器を1音ずつ鳴らしてください。</p>
+    </section>
+
+    <section class="panel tools-panel">
+      <div class="tool-heading">
+        <div>
+          <p class="eyebrow">PRACTICE TOOLS</p>
+          <h2>練習ツール</h2>
+        </div>
+      </div>
+      <div class="metronome-controls">
+        <div class="bpm-box">
+          <label for="bpmRange">テンポ</label>
+          <strong><span id="bpmValue">100</span><small> BPM</small></strong>
+          <input id="bpmRange" type="range" min="40" max="240" value="100">
+        </div>
+        <div class="beat-box">
+          <label for="timeSignature">拍子</label>
+          <select id="timeSignature">
+            <option value="2">2/4</option>
+            <option value="3">3/4</option>
+            <option value="4" selected>4/4</option>
+            <option value="6">6/8</option>
+          </select>
+        </div>
+      </div>
+      <div class="metronome-actions">
+        <button id="tapButton" class="secondary-button" type="button">TAP TEMPO</button>
+        <button id="metronomeButton" class="primary-button" type="button">▶ メトロノーム開始</button>
+      </div>
+      <p class="hint" id="beatIndicator">拍をカウントします。</p>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECENT NOTES</p>
+          <h2>音程履歴</h2>
+        </div>
+        <button id="clearHistory" class="text-button" type="button">クリア</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="empty-history">まだ履歴はありません</li>
+      </ul>
+    </section>
+
+    <footer>Music Tuner <span>•</span> Tune with confidence</footer>
+  </main>
+</body>
+</html>
