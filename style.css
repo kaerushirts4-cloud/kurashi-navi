@@ -1,58 +1,52 @@
 
 /* =====================================
    KURASHI NAVI
-   Apple風・アクセシブルデザイン
+   写真を大きく見せるレシピサイト
 ===================================== */
 
-
-/* 基本設定 */
 :root {
   --font-scale: 1;
 
-  --color-background: #ffffff;
-  --color-surface: #f7f8f7;
-  --color-surface-strong: #eef2ef;
+  --orange: #ef6b45;
+  --orange-dark: #d95231;
+  --orange-light: #fff0e9;
 
-  --color-text: #202522;
-  --color-text-sub: #68716b;
+  --green: #327d55;
 
-  --color-primary: #176b45;
-  --color-primary-dark: #105638;
-  --color-primary-light: #e8f3ec;
+  --text: #292929;
+  --sub-text: #777777;
 
-  --color-border: #e5e9e6;
+  --background: #ffffff;
+  --surface: #f8f8f6;
+  --border: #eeeeee;
 
-  --color-orange: #fff0e5;
-  --color-yellow: #fff6d9;
-  --color-blue: #e8f1ff;
-  --color-pink: #ffedf1;
-  --color-purple: #f1ecff;
+  --radius: 14px;
+  --radius-large: 22px;
 
-  --radius-small: 14px;
-  --radius-medium: 22px;
-  --radius-large: 30px;
-
-  --shadow-card:
-    0 8px 30px rgba(20, 40, 28, 0.045);
-
-  --shadow-floating:
-    0 8px 25px rgba(20, 40, 28, 0.12);
+  --shadow:
+    0 5px 20px rgba(0, 0, 0, 0.06);
 }
 
 
-/* リセット */
+/* =====================================
+   基本設定
+===================================== */
+
 * {
   box-sizing: border-box;
 }
 
 html {
-  font-size: calc(18px * var(--font-scale));
+  font-size: calc(17px * var(--font-scale));
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  padding: 0;
+  padding: 0 0 115px;
+
+  background: var(--background);
+  color: var(--text);
 
   font-family:
     -apple-system,
@@ -63,16 +57,10 @@ body {
     Meiryo,
     sans-serif;
 
-  background: var(--color-background);
-  color: var(--color-text);
-
-  line-height: 1.8;
-  letter-spacing: 0.025em;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
 
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-
-  padding-bottom: 120px;
 }
 
 button,
@@ -87,13 +75,18 @@ button {
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
-  outline: 4px solid #e1a34a;
+  outline: 4px solid #f2a34b;
   outline-offset: 4px;
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
@@ -107,232 +100,173 @@ a {
 ===================================== */
 
 .site-header {
-  width: 100%;
-  height: 88px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+
+  height: 75px;
 
   display: flex;
   align-items: center;
+  justify-content: space-between;
 
-  padding: 0 7%;
+  padding: 0 max(5%, calc((100% - 1200px) / 2));
 
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.97);
 
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
 }
 
-.logo-mark {
-  width: 45px;
-  height: 45px;
+.logo-icon {
+  width: 43px;
+  height: 43px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background: var(--color-primary);
-  color: #ffffff;
+  background: var(--orange-light);
 
-  border-radius: 15px;
+  border-radius: 13px;
 
   font-size: 1.5rem;
-  font-weight: 800;
 }
 
 .logo-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .logo-text strong {
-  font-size: 0.95rem;
-  letter-spacing: 0.12em;
+  font-size: 1.2rem;
+  font-weight: 850;
+  color: var(--orange-dark);
 }
 
 .logo-text small {
-  font-size: 0.72rem;
-  color: var(--color-text-sub);
+  font-size: 0.65rem;
+  color: var(--sub-text);
+  letter-spacing: 0.12em;
+}
+
+.header-message {
+  font-size: 0.85rem;
+  color: var(--sub-text);
 }
 
 
 /* =====================================
-   メインコンテンツ
+   メイン
 ===================================== */
 
 main {
-  width: min(1100px, 88%);
+  width: min(1200px, 92%);
   margin: 0 auto;
 }
 
 .page {
   display: none;
-  padding: 50px 0 70px;
-  animation: pageFade 0.25s ease;
+  padding: 30px 0 70px;
 }
 
 .page.active {
   display: block;
 }
 
-@keyframes pageFade {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* =====================================
-   見出し
-===================================== */
-
-.eyebrow {
-  color: var(--color-primary);
-
-  font-size: 0.75rem;
-  font-weight: 800;
-
-  letter-spacing: 0.16em;
-
-  margin: 0 0 12px;
-}
-
-h1 {
-  font-size: clamp(2.3rem, 5vw, 3.6rem);
-  line-height: 1.35;
-
-  font-weight: 750;
-  letter-spacing: -0.035em;
-
-  margin: 0 0 18px;
-}
-
-h2 {
-  font-size: 1.65rem;
-  line-height: 1.5;
-
-  font-weight: 750;
-  letter-spacing: -0.025em;
-
-  margin: 0 0 15px;
-}
-
-p {
-  margin-top: 0;
-}
-
-.welcome-section {
-  padding: 55px 0 45px;
-}
-
-.welcome-section h1 {
-  font-size: clamp(3rem, 7vw, 5rem);
-  line-height: 1.25;
-}
-
-.welcome-description {
-  font-size: 1.08rem;
-  color: var(--color-text-sub);
-
-  line-height: 2;
-  margin-top: 20px;
-}
-
 .page-heading {
-  margin-bottom: 38px;
+  margin: 20px 0 35px;
 }
 
-.page-heading > p:last-child {
-  color: var(--color-text-sub);
-  font-size: 1rem;
+.page-heading h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+
+.page-heading p:last-child {
+  color: var(--sub-text);
 }
 
 
 /* =====================================
-   メイン料理カード
+   メインビジュアル
 ===================================== */
 
-.hero-card {
+.main-visual {
   position: relative;
   overflow: hidden;
 
-  display: flex;
-  align-items: center;
-
-  min-height: 360px;
-
-  padding: 55px;
+  width: 100%;
+  height: 460px;
 
   border-radius: var(--radius-large);
 
-  background:
-    linear-gradient(
-      120deg,
-      #eaf4ed 0%,
-      #f3f7f1 55%,
-      #e6f0e8 100%
-    );
+  background: #333;
 
-  margin-bottom: 75px;
+  margin: 20px 0 45px;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
+.main-visual-image {
+  width: 100%;
+  height: 100%;
 
-  max-width: 600px;
+  object-fit: cover;
 }
 
-.section-tag {
-  display: inline-block;
-
-  color: var(--color-primary);
-
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-
-  margin-bottom: 18px;
-}
-
-.hero-card h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.35;
-}
-
-.hero-card p {
-  color: #53645a;
-
-  font-size: 1rem;
-  line-height: 2;
-
-  max-width: 500px;
-
-  margin: 18px 0 25px;
-}
-
-.hero-decoration {
+.main-visual-overlay {
   position: absolute;
-  right: 7%;
-  bottom: 10%;
+  inset: 0;
 
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 
-  font-size: 3.5rem;
+  padding: 55px;
 
-  transform: rotate(-8deg);
-  opacity: 0.8;
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.34) 50%,
+      rgba(0, 0, 0, 0.02) 100%
+    );
+}
+
+.main-visual-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+
+  margin-bottom: 15px;
+}
+
+.main-visual h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.35;
+
+  margin: 0 0 18px;
+
+  font-weight: 850;
+}
+
+.main-visual-overlay > p:not(.main-visual-label) {
+  font-size: 1rem;
+  line-height: 1.9;
+
+  margin-bottom: 25px;
 }
 
 
@@ -341,26 +275,25 @@ p {
 ===================================== */
 
 .button {
-  min-height: 62px;
+  min-height: 58px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  gap: 15px;
+  gap: 14px;
 
-  padding: 14px 28px;
+  padding: 13px 25px;
 
-  border-radius: 18px;
   border: none;
+  border-radius: 14px;
 
-  font-weight: 750;
   font-size: 1rem;
+  font-weight: 750;
 
   transition:
     transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+    background 0.2s ease;
 }
 
 .button:hover {
@@ -372,181 +305,627 @@ p {
 }
 
 .button-primary {
-  background: var(--color-primary);
+  background: var(--orange);
   color: #ffffff;
-
-  box-shadow:
-    0 5px 15px rgba(23, 107, 69, 0.18);
 }
 
 .button-primary:hover {
-  background: var(--color-primary-dark);
+  background: var(--orange-dark);
+}
+
+.button-white {
+  background: #ffffff;
+  color: var(--orange-dark);
+}
+
+.button-white:hover {
+  background: #fff0e9;
 }
 
 .button-secondary {
-  background: var(--color-surface-strong);
-  color: var(--color-text);
-
-  border: 1px solid var(--color-border);
-}
-
-.button-secondary:hover {
-  background: #e2eae4;
+  background: #f0f0f0;
+  color: var(--text);
 }
 
 
 /* =====================================
-   セクション
+   検索
+===================================== */
+
+.search-section {
+  margin-bottom: 60px;
+}
+
+.search-heading {
+  margin-bottom: 18px;
+}
+
+.search-heading h2 {
+  font-size: 1.55rem;
+  margin: 0 0 5px;
+}
+
+.search-heading p {
+  color: var(--sub-text);
+  margin: 0;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+
+  min-height: 68px;
+
+  padding: 8px 10px 8px 20px;
+
+  border: 2px solid #e8e8e8;
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  transition: border-color 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--orange);
+}
+
+.search-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: #888888;
+
+  margin-right: 13px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.search-box input:focus-visible {
+  outline: none;
+}
+
+.search-button {
+  min-height: 49px;
+
+  padding: 10px 24px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--orange);
+  color: #ffffff;
+
+  font-weight: 750;
+}
+
+.search-keywords {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  margin-top: 15px;
+
+  font-size: 0.85rem;
+  color: var(--sub-text);
+}
+
+.search-keywords button {
+  border: 1px solid #eeeeee;
+  border-radius: 30px;
+
+  background: #fafafa;
+  color: #555555;
+
+  padding: 5px 14px;
+}
+
+.search-keywords button:hover {
+  background: var(--orange-light);
+  color: var(--orange-dark);
+}
+
+
+/* =====================================
+   セクション共通
 ===================================== */
 
 .content-section {
-  margin-bottom: 75px;
+  margin: 65px 0;
 }
 
 .section-heading {
-  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+
+  color: var(--orange-dark);
+
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
 }
 
 .section-heading h2 {
-  margin-bottom: 8px;
+  font-size: 1.7rem;
+  line-height: 1.4;
+
+  margin: 0 0 5px;
 }
 
-.section-heading > p:last-child {
-  color: var(--color-text-sub);
-  font-size: 0.95rem;
+.section-heading p:last-child {
+  color: var(--sub-text);
+  font-size: 0.9rem;
+
+  margin: 0;
+}
+
+.text-link {
+  border: none;
+  background: transparent;
+
+  color: var(--orange-dark);
+
+  font-weight: 750;
+  font-size: 0.9rem;
+
+  white-space: nowrap;
 }
 
 
 /* =====================================
-   機能カード
+   カテゴリー
 ===================================== */
 
-.feature-grid {
+.category-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+.category-card {
+  position: relative;
+  overflow: hidden;
+
+  display: block;
+
+  width: 100%;
+  height: 145px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: var(--radius);
+
+  background: #333;
+
+  color: #ffffff;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.07);
+}
+
+.category-card::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.65),
+      transparent 70%
+    );
+}
+
+.category-card span {
+  position: absolute;
+  z-index: 2;
+
+  left: 12px;
+  bottom: 12px;
+
+  color: #ffffff;
+
+  font-size: 1rem;
+  font-weight: 850;
+
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =====================================
+   今日のおすすめ
+===================================== */
+
+.recommend-card {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+
+  overflow: hidden;
+
+  padding: 0;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+
+  background: #ffffff;
+
+  text-align: left;
+  color: var(--text);
+
+  box-shadow: var(--shadow);
+
+  transition: transform 0.2s ease;
+}
+
+.recommend-card:hover {
+  transform: translateY(-3px);
+}
+
+.recommend-image {
+  position: relative;
+
+  min-height: 300px;
+}
+
+.recommend-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.recommend-badge {
+  position: absolute;
+
+  top: 17px;
+  left: 17px;
+
+  padding: 7px 15px;
+
+  background: var(--orange);
+  color: #ffffff;
+
+  border-radius: 30px;
+
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.recommend-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 35px;
+}
+
+.recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 15px;
+}
+
+.recipe-meta span {
+  padding: 5px 11px;
+
+  background: var(--orange-light);
+  color: var(--orange-dark);
+
+  border-radius: 30px;
+
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.recommend-info h3 {
+  font-size: 1.7rem;
+  line-height: 1.45;
+
+  margin: 0 0 13px;
+}
+
+.recommend-info p {
+  color: var(--sub-text);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.card-more {
+  margin-top: 12px;
+
+  color: var(--orange-dark);
+  font-weight: 800;
+}
+
+
+/* =====================================
+   レシピカード
+===================================== */
+
+.recipe-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.recipe-card {
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  padding: 0;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: #ffffff;
+
+  text-align: left;
+  color: var(--text);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.recipe-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+}
+
+.recipe-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.3s ease;
+}
+
+.recipe-card:hover .recipe-image img {
+  transform: scale(1.05);
+}
+
+.recipe-card-info {
+  padding: 17px;
+}
+
+.recipe-category {
+  display: inline-block;
+
+  color: var(--orange-dark);
+
+  font-size: 0.75rem;
+  font-weight: 800;
+
+  margin-bottom: 5px;
+}
+
+.recipe-card-info h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+
+  margin: 0 0 8px;
+}
+
+.recipe-card-info p {
+  font-size: 0.8rem;
+  color: var(--sub-text);
+
+  margin: 0;
+}
+
+
+/* =====================================
+   五感でわかる料理ガイド
+===================================== */
+
+.sensory-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-large);
+
+  background: #fff4ee;
+
+  margin: 80px 0;
+}
+
+.sensory-image {
+  min-height: 390px;
+}
+
+.sensory-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.sensory-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 40px;
+}
+
+.sensory-content h2 {
+  font-size: 2rem;
+  line-height: 1.4;
+
+  margin: 5px 0 15px;
+}
+
+.sensory-content > p:not(.eyebrow) {
+  color: #665c56;
+  line-height: 1.9;
+}
+
+.sensory-content ul {
+  padding-left: 1.4em;
+
+  color: #554d47;
+
+  line-height: 2;
+  margin: 10px 0 25px;
+}
+
+.sensory-content .button {
+  align-self: flex-start;
+}
+
+
+/* =====================================
+   学習カード
+===================================== */
+
+.learning-grid {
   display: grid;
 
   grid-template-columns:
     repeat(3, minmax(0, 1fr));
 
-  gap: 20px;
+  gap: 18px;
 }
 
-.feature-card {
+.learning-card {
   position: relative;
+  overflow: hidden;
+
+  min-height: 260px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: var(--radius);
+
+  background: #333;
+
+  color: #ffffff;
+
+  text-align: left;
+}
+
+.learning-card > img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.3s ease;
+}
+
+.learning-card:hover > img {
+  transform: scale(1.06);
+}
+
+.learning-card::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.85),
+      rgba(0, 0, 0, 0.05)
+    );
+}
+
+.learning-card-content {
+  position: absolute;
+  z-index: 2;
+
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
 
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-
-  min-height: 235px;
-
-  padding: 27px;
-
-  background: #ffffff;
-
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-medium);
-
-  text-align: left;
-  color: var(--color-text);
-
-  box-shadow: var(--shadow-card);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
 }
 
-.feature-card:hover {
-  transform: translateY(-4px);
-
-  box-shadow:
-    0 15px 35px rgba(20, 40, 28, 0.09);
-
-  border-color: #c7d9cc;
+.learning-card-content strong {
+  font-size: 1.3rem;
+  margin-bottom: 4px;
 }
 
-.feature-card:active {
-  transform: scale(0.98);
+.learning-card-content small {
+  font-size: 0.85rem;
 }
 
-.feature-icon {
-  width: 60px;
-  height: 60px;
+.learning-card-content > span {
+  margin-top: 12px;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 19px;
-
-  font-size: 1.8rem;
-
-  margin-bottom: 22px;
-}
-
-.icon-green {
-  background: var(--color-primary-light);
-}
-
-.icon-orange {
-  background: var(--color-orange);
-}
-
-.icon-yellow {
-  background: var(--color-yellow);
-}
-
-.icon-blue {
-  background: var(--color-blue);
-}
-
-.icon-pink {
-  background: var(--color-pink);
-}
-
-.icon-purple {
-  background: var(--color-purple);
-}
-
-.feature-title {
-  display: block;
-
-  font-size: 1.18rem;
-  font-weight: 750;
-
-  margin-bottom: 7px;
-}
-
-.feature-description {
-  display: block;
-
-  color: var(--color-text-sub);
-
-  font-size: 0.88rem;
-  line-height: 1.7;
-
-  padding-right: 10px;
-}
-
-.feature-arrow {
-  position: absolute;
-  right: 23px;
-  bottom: 20px;
-
-  font-size: 1.25rem;
-  color: var(--color-primary);
+  color: #ffe2d6;
+  font-weight: 800;
 }
 
 
 /* =====================================
-   シンプルメニュー
+   暮らしのメニュー
 ===================================== */
 
 .simple-menu-list {
   display: flex;
   flex-direction: column;
-
   gap: 12px;
 }
 
@@ -555,61 +934,58 @@ p {
   align-items: center;
 
   width: 100%;
-  min-height: 90px;
+  min-height: 85px;
 
-  padding: 18px 22px;
+  padding: 16px 20px;
 
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 
   background: #ffffff;
 
-  color: var(--color-text);
   text-align: left;
-
-  transition: background 0.2s ease;
+  color: var(--text);
 }
 
 .simple-menu-item:hover {
-  background: var(--color-surface);
+  background: #fff9f6;
 }
 
 .simple-menu-icon {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background: var(--color-surface);
+  background: var(--orange-light);
 
-  border-radius: 16px;
+  border-radius: 15px;
 
   font-size: 1.5rem;
 
-  margin-right: 18px;
+  margin-right: 17px;
 }
 
 .simple-menu-text {
   display: flex;
   flex-direction: column;
-
   flex: 1;
 }
 
 .simple-menu-text strong {
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .simple-menu-text small {
-  font-size: 0.85rem;
-  color: var(--color-text-sub);
+  color: var(--sub-text);
+  font-size: 0.8rem;
 }
 
 .simple-menu-arrow {
+  color: var(--orange-dark);
   font-size: 1.4rem;
-  color: var(--color-primary);
 }
 
 
@@ -619,49 +995,42 @@ p {
 
 .guide-intro {
   display: flex;
-  align-items: flex-start;
-
+  align-items: center;
   gap: 22px;
 
-  padding: 30px;
+  padding: 25px;
+
+  background: #fff4ee;
+  border-radius: var(--radius-large);
 
   margin-bottom: 35px;
-
-  background: var(--color-primary-light);
-
-  border-radius: var(--radius-medium);
 }
 
-.guide-intro-icon {
-  width: 65px;
-  height: 65px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.guide-intro-image {
+  width: 130px;
+  height: 110px;
 
   flex-shrink: 0;
 
-  background: #ffffff;
-  border-radius: 20px;
+  overflow: hidden;
+  border-radius: 15px;
+}
 
-  font-size: 2rem;
+.guide-intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .guide-intro strong {
   display: block;
   font-size: 1.2rem;
-  margin-bottom: 7px;
+  margin-bottom: 5px;
 }
 
 .guide-intro p {
   margin: 0;
-  color: #53645a;
-  font-size: 0.95rem;
-}
-
-.cooking-grid {
-  margin-top: 25px;
+  color: #665c56;
 }
 
 
@@ -670,11 +1039,10 @@ p {
 ===================================== */
 
 .shopping-input-area {
-  padding: 30px;
+  padding: 28px;
 
-  background: var(--color-surface);
-
-  border-radius: var(--radius-medium);
+  background: var(--surface);
+  border-radius: var(--radius-large);
 
   margin-bottom: 35px;
 }
@@ -682,9 +1050,7 @@ p {
 .shopping-input-area label {
   display: block;
 
-  font-size: 1.05rem;
-  font-weight: 750;
-
+  font-weight: 800;
   margin-bottom: 12px;
 }
 
@@ -697,22 +1063,19 @@ p {
   flex: 1;
   min-width: 0;
 
-  min-height: 62px;
+  min-height: 58px;
 
   padding: 12px 18px;
 
-  border: 2px solid var(--color-border);
-  border-radius: 15px;
+  border: 2px solid #e5e5e5;
+  border-radius: 13px;
 
   background: #ffffff;
-
-  color: var(--color-text);
-
-  font-size: 1rem;
+  color: var(--text);
 }
 
 .input-row input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--orange);
 }
 
 .list-heading {
@@ -730,13 +1093,13 @@ p {
 .count-label {
   padding: 5px 14px;
 
-  background: var(--color-primary-light);
-  color: var(--color-primary);
+  background: var(--orange-light);
+  color: var(--orange-dark);
 
   border-radius: 30px;
 
   font-size: 0.85rem;
-  font-weight: 750;
+  font-weight: 800;
 }
 
 .shopping-list {
@@ -750,43 +1113,38 @@ p {
   align-items: center;
   gap: 14px;
 
-  padding: 18px;
+  padding: 17px;
 
-  border-bottom: 1px solid var(--color-border);
-
-  font-size: 1rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .shopping-list li button {
   border: none;
   background: transparent;
-
-  color: var(--color-primary);
-
-  font-weight: 700;
+  color: var(--orange-dark);
+  font-weight: 750;
 }
 
 .empty-message {
   padding: 35px 15px;
 
   text-align: center;
-  color: var(--color-text-sub);
 
-  background: var(--color-surface);
-  border-radius: var(--radius-medium);
+  background: var(--surface);
+  border-radius: var(--radius);
+
+  color: var(--sub-text);
 }
 
 
 /* =====================================
-   準備中カード
+   準備中
 ===================================== */
 
 .coming-soon-card {
   padding: 65px 30px;
 
-  background: var(--color-surface);
-
-  border: 1px solid var(--color-border);
+  background: var(--surface);
   border-radius: var(--radius-large);
 
   text-align: center;
@@ -794,7 +1152,6 @@ p {
 
 .coming-soon-card > span {
   display: block;
-
   font-size: 3.5rem;
   margin-bottom: 20px;
 }
@@ -805,10 +1162,9 @@ p {
 
 .coming-soon-card p {
   max-width: 550px;
-
   margin: 0 auto;
 
-  color: var(--color-text-sub);
+  color: var(--sub-text);
 }
 
 
@@ -817,23 +1173,22 @@ p {
 ===================================== */
 
 .settings-card {
-  padding: 30px;
+  padding: 28px;
 
-  background: var(--color-surface);
+  background: var(--surface);
+  border: 1px solid var(--border);
 
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius-large);
 
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .settings-card h2 {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
 .settings-card p {
-  color: var(--color-text-sub);
-  font-size: 0.95rem;
+  color: var(--sub-text);
 }
 
 .settings-button-group {
@@ -853,29 +1208,28 @@ p {
 
 .bottom-nav {
   position: fixed;
-
   z-index: 100;
 
   left: 50%;
-  bottom: 20px;
+  bottom: 16px;
 
   transform: translateX(-50%);
 
-  width: min(560px, calc(100% - 115px));
-  min-height: 75px;
+  width: min(500px, calc(100% - 115px));
+  min-height: 73px;
 
   display: flex;
   align-items: center;
   justify-content: space-around;
 
-  padding: 8px 12px;
+  padding: 7px 12px;
 
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
 
-  border: 1px solid rgba(220, 228, 222, 0.9);
-  border-radius: 24px;
+  border: 1px solid #eeeeee;
+  border-radius: 22px;
 
-  box-shadow: var(--shadow-floating);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.13);
 
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
@@ -884,24 +1238,24 @@ p {
 .nav-item {
   flex: 1;
 
+  min-height: 58px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  gap: 2px;
-
-  min-height: 58px;
+  gap: 1px;
 
   border: none;
-  border-radius: 17px;
+  border-radius: 14px;
 
   background: transparent;
 
-  color: var(--color-text-sub);
+  color: #777777;
 
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .nav-icon {
@@ -910,67 +1264,54 @@ p {
 }
 
 .nav-item.active {
-  background: var(--color-primary-light);
-  color: var(--color-primary);
-}
-
-.nav-item:hover {
-  background: var(--color-surface);
+  background: var(--orange-light);
+  color: var(--orange-dark);
 }
 
 
 /* =====================================
-   右下の設定ボタン
+   右下の設定
 ===================================== */
 
 .floating-settings {
   position: fixed;
-
   z-index: 110;
 
-  right: 18px;
-  bottom: 22px;
+  right: 17px;
+  bottom: 17px;
 
   width: 75px;
-  min-height: 75px;
+  min-height: 73px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  gap: 0;
+  border: none;
+  border-radius: 21px;
 
-  background: var(--color-primary);
+  background: var(--orange);
   color: #ffffff;
 
-  border: none;
-  border-radius: 24px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 
-  box-shadow: var(--shadow-floating);
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .floating-settings:hover {
-  background: var(--color-primary-dark);
   transform: translateY(-3px);
-}
-
-.floating-settings:active {
-  transform: scale(0.95);
+  background: var(--orange-dark);
 }
 
 .floating-settings > span:first-child {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
 .floating-settings-label {
   font-size: 0.7rem;
-  font-weight: 750;
+  font-weight: 800;
 }
 
 
@@ -1001,26 +1342,19 @@ p {
 ===================================== */
 
 body.high-contrast {
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-strong: #eeeeee;
-
-  --color-text: #000000;
-  --color-text-sub: #222222;
-
-  --color-primary: #00552b;
-  --color-primary-dark: #003d1f;
-
-  --color-border: #555555;
+  --text: #000000;
+  --sub-text: #222222;
+  --border: #555555;
+  --surface: #ffffff;
 }
 
-body.high-contrast .feature-card,
+body.high-contrast .recipe-card,
 body.high-contrast .simple-menu-item {
   border: 2px solid #333333;
 }
 
 body.high-contrast button {
-  font-weight: 800;
+  font-weight: 850;
 }
 
 
@@ -1029,168 +1363,246 @@ body.high-contrast button {
 ===================================== */
 
 body.dark-mode {
-  --color-background: #171b18;
-  --color-surface: #222923;
-  --color-surface-strong: #303b33;
+  --background: #191919;
+  --surface: #262626;
+  --text: #f5f5f5;
+  --sub-text: #cccccc;
+  --border: #414141;
 
-  --color-text: #f3f6f3;
-  --color-text-sub: #c0c9c2;
-
-  --color-primary: #80c99c;
-  --color-primary-dark: #5aaa7b;
-  --color-primary-light: #263b2d;
-
-  --color-border: #3a453d;
-
-  --color-orange: #443329;
-  --color-yellow: #443e2c;
-  --color-blue: #29384d;
-  --color-pink: #432e37;
-  --color-purple: #373148;
+  --orange-light: #493026;
 }
 
-body.dark-mode .site-header {
-  background: rgba(23, 27, 24, 0.96);
-}
-
-body.dark-mode .hero-card {
-  background: linear-gradient(
-    120deg,
-    #263b2d,
-    #303b33
-  );
-}
-
-body.dark-mode .hero-card p,
-body.dark-mode .guide-intro p {
-  color: var(--color-text-sub);
-}
-
-body.dark-mode .feature-card,
+body.dark-mode .site-header,
+body.dark-mode .bottom-nav,
+body.dark-mode .recipe-card,
 body.dark-mode .simple-menu-item,
-body.dark-mode .bottom-nav {
-  background: #222923;
+body.dark-mode .recommend-card {
+  background: #222222;
+  color: #f5f5f5;
 }
 
-body.dark-mode .guide-intro {
-  background: #263b2d;
-}
-
-body.dark-mode .guide-intro-icon {
-  background: #303b33;
-}
-
+body.dark-mode .search-box,
 body.dark-mode .input-row input {
-  background: #222923;
+  background: #252525;
   color: #ffffff;
-  border-color: #526057;
+  border-color: #555555;
+}
+
+body.dark-mode .search-box input {
+  color: #ffffff;
+}
+
+body.dark-mode .sensory-section,
+body.dark-mode .guide-intro {
+  background: #30251f;
+}
+
+body.dark-mode .sensory-content > p:not(.eyebrow),
+body.dark-mode .sensory-content ul,
+body.dark-mode .guide-intro p {
+  color: #e0d6d0;
+}
+
+body.dark-mode .search-keywords button {
+  background: #292929;
+  color: #ffffff;
+  border-color: #555555;
 }
 
 body.dark-mode .nav-item.active {
-  background: #263b2d;
+  background: #493026;
 }
 
 
 /* =====================================
-   スマートフォン対応
+   タブレット
 ===================================== */
 
-@media (max-width: 700px) {
+@media (max-width: 950px) {
+
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .recipe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .main-visual {
+    height: 400px;
+  }
+
+}
+
+
+/* =====================================
+   スマートフォン
+===================================== */
+
+@media (max-width: 650px) {
 
   html {
-    font-size: calc(17px * var(--font-scale));
+    font-size: calc(16px * var(--font-scale));
   }
 
   body {
-    padding-bottom: 125px;
+    padding-bottom: 110px;
   }
 
   .site-header {
-    height: 75px;
-    padding: 0 6%;
+    height: 65px;
+    padding: 0 5%;
   }
 
-  .logo-mark {
-    width: 40px;
-    height: 40px;
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-message {
+    font-size: 0.72rem;
   }
 
   main {
-    width: 88%;
+    width: 92%;
   }
 
   .page {
-    padding-top: 32px;
+    padding-top: 20px;
   }
 
-  .welcome-section {
-    padding: 40px 0 35px;
+  .main-visual {
+    height: 380px;
+    margin: 12px 0 35px;
   }
 
-  .welcome-section h1 {
-    font-size: 3.1rem;
+  .main-visual-overlay {
+    padding: 28px;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.7),
+        rgba(0, 0, 0, 0.2)
+      );
   }
 
-  .hero-card {
-    min-height: auto;
-    padding: 35px 25px;
-    margin-bottom: 55px;
+  .main-visual h1 {
+    font-size: 2.6rem;
   }
 
-  .hero-card h2 {
-    font-size: 2rem;
+  .main-visual-overlay > p:not(.main-visual-label) {
+    font-size: 0.9rem;
   }
 
-  .hero-decoration {
-    right: 5%;
-    bottom: 5%;
-    font-size: 2rem;
-    opacity: 0.35;
+  .search-section {
+    margin-bottom: 45px;
   }
 
-  .hero-content {
-    max-width: 100%;
+  .search-box {
+    min-height: 62px;
+    padding-left: 12px;
   }
 
-  .feature-grid {
+  .search-button {
+    padding: 8px 15px;
+  }
+
+  .content-section {
+    margin: 50px 0;
+  }
+
+  .section-heading {
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.45rem;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .category-card {
+    height: 125px;
+  }
+
+  .recommend-card {
+    grid-template-columns: 1fr;
+  }
+
+  .recommend-image {
+    height: 230px;
+    min-height: 0;
+  }
+
+  .recommend-info {
+    padding: 22px;
+  }
+
+  .recommend-info h3 {
+    font-size: 1.4rem;
+  }
+
+  .recipe-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .recipe-card-info {
+    padding: 12px;
+  }
+
+  .recipe-card-info h3 {
+    font-size: 0.95rem;
+  }
+
+  .sensory-section {
+    grid-template-columns: 1fr;
+    margin: 55px 0;
+  }
+
+  .sensory-image {
+    height: 220px;
+    min-height: 0;
+  }
+
+  .sensory-content {
+    padding: 25px;
+  }
+
+  .sensory-content h2 {
+    font-size: 1.7rem;
+  }
+
+  .learning-grid {
+    grid-template-columns: 1fr;
     gap: 13px;
   }
 
-  .feature-card {
-    min-height: 215px;
-    padding: 18px;
-  }
-
-  .feature-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 1.5rem;
-    margin-bottom: 15px;
-  }
-
-  .feature-title {
-    font-size: 1rem;
-  }
-
-  .feature-description {
-    font-size: 0.8rem;
-  }
-
-  .feature-arrow {
-    right: 15px;
-    bottom: 12px;
+  .learning-card {
+    min-height: 210px;
   }
 
   .guide-intro {
-    padding: 22px;
-    gap: 15px;
+    align-items: flex-start;
+    padding: 17px;
+    gap: 14px;
   }
 
-  .guide-intro-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 1.6rem;
+  .guide-intro-image {
+    width: 95px;
+    height: 95px;
+  }
+
+  .guide-intro strong {
+    font-size: 1rem;
+  }
+
+  .guide-intro p {
+    font-size: 0.85rem;
   }
 
   .shopping-input-area {
@@ -1206,7 +1618,7 @@ body.dark-mode .nav-item.active {
   }
 
   .settings-card {
-    padding: 23px;
+    padding: 22px;
   }
 
   .settings-button-group {
@@ -1218,15 +1630,15 @@ body.dark-mode .nav-item.active {
   }
 
   .bottom-nav {
-    left: 12px;
-    bottom: 12px;
+    left: 10px;
+    bottom: 10px;
 
     transform: none;
 
-    width: calc(100% - 105px);
-    min-height: 70px;
+    width: calc(100% - 100px);
+    min-height: 68px;
 
-    padding: 6px;
+    padding: 5px;
   }
 
   .nav-item {
@@ -1235,38 +1647,30 @@ body.dark-mode .nav-item.active {
   }
 
   .floating-settings {
-    right: 12px;
-    bottom: 12px;
+    right: 10px;
+    bottom: 10px;
 
-    width: 75px;
-    min-height: 70px;
+    width: 72px;
+    min-height: 68px;
 
-    border-radius: 20px;
+    border-radius: 18px;
   }
 
   .simple-menu-item {
-    padding: 14px;
+    padding: 13px;
   }
 
   .simple-menu-icon {
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
     margin-right: 12px;
-  }
-
-  .simple-menu-text strong {
-    font-size: 0.95rem;
-  }
-
-  .simple-menu-text small {
-    font-size: 0.75rem;
   }
 
 }
 
 
 /* =====================================
-   文字サイズ拡大時
+   動きを抑える設定
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
